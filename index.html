@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<!-- saved from url=(0276)file:///C:/Users/%EC%A7%84%ED%98%84%EC%9A%A9/AppData/Local/Packages/Claude_pzs8sxrjxfjjc/LocalCache/Roaming/Claude/local-agent-mode-sessions/e6e7e144-70f3-4a9e-a335-3a48d3cec7da/b8e2109d-8980-4684-ac5e-118ccdf855f3/local_c4c7cd87-7a26-4727-af5b-94755c1b1b09/outputs/index.html -->
+<html lang="ko"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JAYRIN | 펩타이드 &amp; 성장인자 원료 카탈로그</title>
+<style>
+  :root {
+    --dark: #0D2B3E;
+    --teal: #028090;
+    --mint: #02C39A;
+    --light-bg: #EDF7F8;
+    --text: #1A2E35;
+    --muted: #5A7A84;
+    --border: #C8E4E7;
+    --white: #FFFFFF;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', Calibri, sans-serif; background: #F4F8F9; color: var(--text); }
+
+  /* HERO */
+  .hero {
+    background: var(--dark);
+    padding: 48px 60px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    right: -80px; top: -120px;
+    width: 420px; height: 420px;
+    border-radius: 50%;
+    background: rgba(2,128,144,0.18);
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    right: 80px; bottom: -100px;
+    width: 220px; height: 220px;
+    border-radius: 50%;
+    background: rgba(2,195,154,0.12);
+  }
+  .brand { color: var(--mint); font-size: 12px; letter-spacing: 8px; font-weight: 700; margin-bottom: 12px; }
+  .hero h1 { color: #fff; font-size: 36px; font-weight: 700; line-height: 1.2; margin-bottom: 10px; }
+  .hero h1 span { color: var(--mint); }
+  .hero p { color: #8BB8C2; font-size: 14px; margin-bottom: 28px; }
+  .stats-row { display: flex; gap: 16px; flex-wrap: wrap; }
+  .stat-card {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(2,195,154,0.25);
+    border-radius: 10px;
+    padding: 14px 22px;
+    text-align: center;
+    min-width: 110px;
+  }
+  .stat-card .val { font-size: 26px; font-weight: 700; color: var(--mint); }
+  .stat-card .lbl { font-size: 11px; color: #8BB8C2; margin-top: 2px; }
+
+  /* CONTROLS */
+  .controls {
+    background: #fff;
+    padding: 20px 60px;
+    border-bottom: 1px solid var(--border);
+    position: sticky; top: 0; z-index: 100;
+    box-shadow: 0 2px 8px rgba(13,43,62,0.07);
+  }
+  .controls-inner { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .search-box {
+    position: relative; flex: 1; min-width: 200px;
+  }
+  .search-box input {
+    width: 100%; padding: 9px 14px 9px 36px;
+    border: 1.5px solid var(--border); border-radius: 8px;
+    font-size: 13px; color: var(--text); outline: none;
+    transition: border-color 0.2s;
+  }
+  .search-box input:focus { border-color: var(--teal); }
+  .search-box::before {
+    content: '🔍'; position: absolute; left: 11px; top: 9px; font-size: 13px;
+  }
+  .filter-group { display: flex; gap: 6px; flex-wrap: wrap; }
+  .chip {
+    padding: 6px 14px; border-radius: 20px;
+    border: 1.5px solid var(--border);
+    background: #fff; color: var(--muted);
+    font-size: 12px; cursor: pointer;
+    transition: all 0.18s; white-space: nowrap;
+  }
+  .chip:hover { border-color: var(--teal); color: var(--teal); }
+  .chip.active { background: var(--teal); border-color: var(--teal); color: #fff; font-weight: 600; }
+  .chip.nmpa-on.active  { background: var(--mint); border-color: var(--mint); }
+  .chip.nmpa-off.active { background: var(--muted); border-color: var(--muted); }
+  .divider { width: 1px; height: 28px; background: var(--border); }
+
+  /* MAIN */
+  .main { padding: 28px 60px 60px; }
+  .result-count { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+  .result-count strong { color: var(--teal); }
+
+  /* TABLE */
+  .table-wrap { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 1px 6px rgba(13,43,62,0.07); }
+  table { width: 100%; border-collapse: collapse; }
+  thead th {
+    background: var(--dark); color: #fff;
+    padding: 11px 14px; font-size: 12px; font-weight: 600;
+    text-align: left; letter-spacing: 0.3px;
+  }
+  thead th:last-child { text-align: center; }
+  .sec-row td {
+    background: var(--teal); color: #fff;
+    font-size: 12px; font-weight: 700;
+    padding: 7px 14px; letter-spacing: 0.3px;
+  }
+  tbody tr { border-bottom: 1px solid #EEF5F6; transition: background 0.1s; }
+  tbody tr:hover { background: #F0FAFB; }
+  tbody tr.hidden { display: none; }
+  td { padding: 10px 14px; font-size: 13px; vertical-align: middle; }
+  td.name { font-weight: 600; color: var(--text); min-width: 220px; }
+  td.desc { color: var(--muted); font-size: 12.5px; }
+  td.nmpa { text-align: center; }
+  .badge-o {
+    display: inline-block; background: #E0F7F3; color: var(--teal);
+    border: 1px solid var(--mint); border-radius: 12px;
+    padding: 2px 10px; font-size: 11.5px; font-weight: 700;
+  }
+  .badge-x {
+    display: inline-block; background: #F3F6F7; color: #8096A0;
+    border: 1px solid #C8D8DC; border-radius: 12px;
+    padding: 2px 10px; font-size: 11.5px;
+  }
+  .cat-tag {
+    display: inline-block; background: var(--light-bg); color: var(--teal);
+    border-radius: 8px; padding: 1px 8px; font-size: 11px; margin-left: 4px;
+    white-space: nowrap;
+  }
+
+  /* GF CARDS */
+  .gf-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; margin-top: 16px; }
+  .gf-card {
+    background: #fff; border-radius: 12px; padding: 20px;
+    border: 1px solid var(--border);
+    box-shadow: 0 1px 4px rgba(13,43,62,0.06);
+    transition: transform 0.18s, box-shadow 0.18s;
+  }
+  .gf-card:hover { transform: translateY(-2px); box-shadow: 0 4px 16px rgba(13,43,62,0.1); }
+  .gf-card.hidden { display: none; }
+  .gf-name { font-size: 18px; font-weight: 700; color: var(--teal); }
+  .gf-full { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
+  .gf-desc { font-size: 13px; color: var(--text); margin-top: 10px; border-top: 1px solid var(--border); padding-top: 10px; }
+  .gf-note { margin-top: 8px; }
+  .gf-badge { display: inline-block; background: #F3F6F7; color: var(--muted); border-radius: 8px; padding: 2px 8px; font-size: 11px; }
+
+  /* EMPTY */
+  .empty { text-align: center; padding: 40px; color: var(--muted); font-size: 14px; display: none; }
+  .empty.show { display: block; }
+
+  /* FOOTER */
+  footer {
+    background: var(--dark); color: #8BB8C2;
+    text-align: center; padding: 28px;
+    font-size: 12.5px;
+  }
+  footer strong { color: var(--mint); }
+  footer a { color: #8BB8C2; text-decoration: none; }
+
+  @media (max-width: 700px) {
+    .hero, .controls, .main { padding-left: 20px; padding-right: 20px; }
+    .hero h1 { font-size: 26px; }
+    .controls-inner { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="brand">J A Y R I N</div>
+  <h1>펩타이드 &amp; 성장인자<br><span>원료 카탈로그</span></h1>
+  <p>화장품 연구개발을 위한 기능성 원료 · 2026년 6월 기준</p>
+  <div class="stats-row">
+    <div class="stat-card"><div class="val">54</div><div class="lbl">기능성 펩타이드</div></div>
+    <div class="stat-card"><div class="val">7</div><div class="lbl">성장인자·단백질</div></div>
+    <div class="stat-card"><div class="val" style="color:#02C39A">36</div><div class="lbl">NMPA 등록 완료</div></div>
+    <div class="stat-card"><div class="val" style="color:#8BB8C2">25</div><div class="lbl">NMPA 미등록</div></div>
+  </div>
+</div>
+
+<!-- CONTROLS -->
+<div class="controls">
+  <div class="controls-inner">
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="성분명 또는 기능으로 검색...">
+    </div>
+    <div class="divider"></div>
+    <div class="filter-group" id="catFilter">
+      <div class="chip active" data-cat="전체">전체</div>
+      <div class="chip" data-cat="주름개선">주름개선</div>
+      <div class="chip" data-cat="자극완화">자극완화</div>
+      <div class="chip" data-cat="항산화">항산화</div>
+      <div class="chip" data-cat="다크서클">다크서클</div>
+      <div class="chip" data-cat="미백">미백</div>
+      <div class="chip" data-cat="발모·Eyelash">발모·Eyelash</div>
+      <div class="chip" data-cat="항균">항균</div>
+      <div class="chip" data-cat="특수기능">특수기능</div>
+      <div class="chip" data-cat="성장인자">성장인자</div>
+    </div>
+    <div class="divider"></div>
+    <div class="filter-group" id="nmpaFilter">
+      <div class="chip active" data-nmpa="전체">NMPA 전체</div>
+      <div class="chip nmpa-on" data-nmpa="O">등록완료 ✓</div>
+      <div class="chip nmpa-off" data-nmpa="X">미등록</div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+  <div class="result-count" id="resultCount"><strong>54종</strong> 표시 중 (전체 54종)</div>
+  <div class="table-wrap" id="tableWrap">
+    <table id="mainTable">
+      <thead>
+        <tr>
+          <th style="width:30px">#</th>
+          <th style="width:240px">성분명 (INCI)</th>
+          <th>기능 / 메커니즘</th>
+          <th style="width:80px">NMPA</th>
+        </tr>
+      </thead>
+      <tbody id="tableBody"><tr class="sec-row"><td colspan="4">주름개선 (24종)</td></tr><tr>
+        <td style="color:#8BB8C2;font-size:11px;text-align:center">1</td>
+        <td class="name">Palmitoyl Dipeptide-7</td>
+        <td class="desc">콜라겐 증가, 각질세포 분화 촉진</td>
+        <td class="nmpa"><span class="badge-o">NMPA ✓</span></td>
+      </tr><tr>
+        <td style="color:#8BB8C2;font-size:11px;text-align:center">2</td>
+        <td class="name">Dipeptide Diaminobutyroyl Benzylamide Diacetate</td>
+        <td class="desc">신경신호 전달 차단 (Ach antagonist) — SYN-AKE</td>
+        <td class="nmpa"><span class="badge-o">NMPA ✓</span></td>
+      </tr><tr>
+        <td style="color:#8BB8C2;font-size:11px;text-align:center">3</td>
+        <td class="name">Tripeptide-1</td>
+        <td class="desc">주름개선</td>
+        <td class="nmpa"><span class="badge-o">NMPA ✓</span></td>
+      </tr><tr>
+        <td style="color:#8BB8C2;font-size:11px;text-align:center">4</td>
+        <td class="name">Tripeptide-2</td>
+        <td class="desc">콜라겐 분해효소 (MMP) 발현 감소</td>
+        <td class="nmpa"><span class="badge-o">NMPA ✓</span></td>
+      </tr><tr>
+        <td style="color:#8BB8C2;font-size:11px;text-align:center">5</td>
+        <td class="name">Tripeptide-3</td>
+        <td class="desc">콜라겐 증가</td>
+        <td class="nmpa"><span class="badge-o">NMPA ✓</span></td>
+      </tr><tr>
+        <td style="color:#8BB8C2;font-size:11px;text-align:center">6</td>
+        <td class="name">Acetyl Tripeptide-1</td>
+        <td class="desc">콜라겐 증가</td>
+        <td class="nmpa"><span class="badge-o">NMPA ✓</span></td>
+      </tr><tr>
+        <td style="color:#8BB8C2;font-size:11px;text-align:center">7</td>
+        <td class="name">Palmitoyl Tripeptide-1</td>
+        <td class="desc">콜라겐 증가 (Matrixyl 3000 주요 원료)</td>
+        <td class="nmpa"><span class="badge-o">NMPA ✓</span></td>
+      </tr><tr>
+        <td style="color:#8BB8C2;font-size:11px;text-align:center">8</td>
+        <td class="name">Palmitoyl Tripeptide-5</td>
+        <td class="desc">콜라겐 증가 – TGF-β 신호 촉진</td>
+        <td class="nmpa"><span class="badge-o">NMPA ✓</span></td>
+      </tr><tr>
+        <td style="color:#8BB8C2;font-size:11px;text-align:center">9</td>
+        <td class="name">Tripeptide-29</td>
+        <td class="desc">Collagen 유래 Tripeptide</td>
+        <td class="nmpa"><span class="badge-x">미등록</span></td>
+      </tr><tr>
+        <td style="color:#8BB8C2;font-size:11px;text-align:center">10</td>
+        <td class="name">Acetyl Tetrapeptide-3</td>
+        <td class="desc">콜라겐 증가, 염증 반응 약화</td>
+        <td class="nmpa"><span class="badge-o">NMPA ✓</span></td>
+      </tr><tr>
+        <td style="color:#8BB8C2;font-size:11px;text-align:center">11</td>
+        <td class="name">Acetyl Tetrapeptide-9</td>
+        <td class="desc">Lumican 발현 촉진</td>
+        <td class="nmpa"><span class="badge-o">NMPA ✓</span></td>
+      </tr><tr>
+        <td style="color:#8BB8C2;font-size:11px;text-align:center">12</td>
+        <td class="name">Pentapeptide-3</td>
+        <td class="desc">신경신호 전달 차단 (Ach antagonist)</td>
+        <td class="nmpa"><span class="badge-o">NMPA ✓</span></td>
+      </tr><tr>
+        <td style="color:#8BB8C2;font-size:11px;text-align:center">13</td>
+        <td class="name">Pentapeptide-4</td>
+        <td class="desc">콜라겐 증가 (콜라겐 유래 펩타이드)</td>
+        <td class="nmpa"><span class="badge-o">NMPA ✓</span></td>
+      </tr><tr>
+        <td style="color:#8BB8C2;font-size:11px;text-align:center">14</td>
+        <td class="name">Palmitoyl Pentapeptide-4</td>
+        <td class="desc">콜라겐 증가 (Matrixyl 원료)</td>
+        <td class="nmpa"><span class="badge-o">NMPA ✓</span></td>
+      </tr><tr>
+        <td style="color:#8BB8C2;font-size:11px;text-align:center">15</td>
+        <td class="name">Myristoyl Pentapeptide-4</td>
+        <td class="desc">콜라겐 증가 (콜라겐 유래 펩타이드)</td>
+        <td class="nmpa"><span class="badge-x">미등록</span></td>
+      </tr><tr>
+        <td style="color:#8BB8C2;font-size:11px;text-align:center">16</td>
+        <td class="name">Pentapeptide-18</td>
+        <td class="desc">Enkephalin mimic 통한 근육 이완</td>
+        <td class="nmpa"><span class="badge-x">미등록</span></td>
+      </tr><tr>
+        <td style="color:#8BB8C2;font-size:11px;text-align:center">17</td>
+        <td class="name">Acetyl Hexapeptide-8</td>
+        <td class="desc">신경신호 전달 차단 (Botox 유사)</td>
+        <td class="nmpa"><span class="badge-o">NMPA ✓</span></td>
+      </tr><tr>
+        <td style="color:#8BB8C2;font-size:11px;text-align:center">18</td>
+        <td class="name">Hexapeptide-9</td>
+        <td class="desc">콜라겐 증가, 분화 촉진</td>
+        <td class="nmpa"><span class="badge-o">NMPA ✓</span></td>
+      </tr><tr>
+        <td style="color:#8BB8C2;font-size:11px;text-align:center">19</td>
+        <td class="name">Hexapeptide-10</td>
+        <td class="desc">Laminin 유래 결합 촉진, DEJ 강화</td>
+        <td class="nmpa"><span class="badge-x">미등록</span></td>
+      </tr><tr>
+        <td style="color:#8BB8C2;font-size:11px;text-align:center">20</td>
+        <td class="name">Hexapeptide-11</td>
+        <td class="desc">Proteasome 활성 조절을 통한 노화 억제</td>
+        <td class="nmpa"><span class="badge-o">NMPA ✓</span></td>
+      </tr><tr>
+        <td style="color:#8BB8C2;font-size:11px;text-align:center">21</td>
+        <td class="name">Palmitoyl Hexapeptide-12</td>
+        <td class="desc">GCP-2 발현 증가, 세포간 신호전달 증가</td>
+        <td class="nmpa"><span class="badge-o">NMPA ✓</span></td>
+      </tr><tr>
+        <td style="color:#8BB8C2;font-size:11px;text-align:center">22</td>
+        <td class="name">Acetyl Hexapeptide-30</td>
+        <td class="desc">MuSK 활성 억제를 통한 근육 이완</td>
+        <td class="nmpa"><span class="badge-x">미등록</span></td>
+      </tr><tr>
+        <td style="color:#8BB8C2;font-size:11px;text-align:center">23</td>
+        <td class="name">Acetyl Octapeptide-3</td>
+        <td class="desc">신경신호 전달 차단 (Botox 유사)</td>
+        <td class="nmpa"><span class="badge-o">NMPA ✓</span></td>
+      </tr><tr>
+        <td style="color:#8BB8C2;font-size:11px;text-align:center">24</td>
+        <td class="name">Oligopeptide-6</td>
+        <td class="desc">세포 부착능 강화</td>
+        <td class="nmpa"><span class="badge-o">NMPA ✓</span></td>
+      </tr><tr class="sec-row"><td colspan="4">자극완화 (5종)</td></tr><tr>
+        <td style="color:#8BB8C2;font-size:11px;text-align:center">25</td>
+        <td class="name">Acetyl Dipeptide-1 Cetyl Ester</td>
+        <td class="desc">β-엔도르핀 전구물질 POMC 증가</td>
+        <td class="nmpa"><span class="badge-o">NMPA ✓</span></td>
+      </tr><tr>
+        <td style="color:#8BB8C2;font-size:11px;text-align:center">26</td>
+        <td class="name">Copper Tripeptide-1</td>
+        <td class="desc">재생, 염증 완화</td>
+        <td class="nmpa"><span class="badge-o">NMPA ✓</span></td>
+      </tr><tr>
+        <td style="color:#8BB8C2;font-size:11px;text-align:center">27</td>
+        <td class="name">Palmitoyl Tripeptide-8</td>
+        <td class="desc">염증 반응 완화</td>
+        <td class="nmpa"><span class="badge-o">NMPA ✓</span></td>
+      </tr><tr>
+        <td style="color:#8BB8C2;font-size:11px;text-align:center">28</td>
+        <td class="name">Acetyl Tetrapeptide-2</td>
+        <td class="desc">면역능 강화 (GM-CSF 발현 증가)</td>
+        <td class="nmpa"><span class="badge-o">NMPA ✓</span></td>
+      </tr><tr>
+        <td style="color:#8BB8C2;font-size:11px;text-align:center">29</td>
+        <td class="name">Palmitoyl Tetrapeptide-7</td>
+        <td class="desc">IL-6 감소 (Matrixyl 3000 주요 원료)</td>
+        <td class="nmpa"><span class="badge-o">NMPA ✓</span></td>
+      </tr><tr class="sec-row"><td colspan="4">항산화 (2종)</td></tr><tr>
+        <td style="color:#8BB8C2;font-size:11px;text-align:center">30</td>
+        <td class="name">Trifluoroacetyl Tripeptide-2</td>
+        <td class="desc">Progerin 억제, 콜라겐 합성 촉진 (Nrf2 항산화 활성화)</td>
+        <td class="nmpa"><span class="badge-o">NMPA ✓</span></td>
+      </tr><tr>
+        <td style="color:#8BB8C2;font-size:11px;text-align:center">31</td>
+        <td class="name">Glutathione</td>
+        <td class="desc">항산화, 세포 노화 억제</td>
+        <td class="nmpa"><span class="badge-o">NMPA ✓</span></td>
+      </tr><tr class="sec-row"><td colspan="4">다크서클 (3종)</td></tr><tr>
+        <td style="color:#8BB8C2;font-size:11px;text-align:center">32</td>
+        <td class="name">Dipeptide-2</td>
+        <td class="desc">Lymphatic circulation 강화</td>
+        <td class="nmpa"><span class="badge-o">NMPA ✓</span></td>
+      </tr><tr>
+        <td style="color:#8BB8C2;font-size:11px;text-align:center">33</td>
+        <td class="name">Dipeptide-4</td>
+        <td class="desc">항산화 증가, glycation 억제</td>
+        <td class="nmpa"><span class="badge-o">NMPA ✓</span></td>
+      </tr><tr>
+        <td style="color:#8BB8C2;font-size:11px;text-align:center">34</td>
+        <td class="name">Acetyl Tetrapeptide-5</td>
+        <td class="desc">당화 억제, eyebag 감소</td>
+        <td class="nmpa"><span class="badge-o">NMPA ✓</span></td>
+      </tr><tr class="sec-row"><td colspan="4">미백 (4종)</td></tr><tr>
+        <td style="color:#8BB8C2;font-size:11px;text-align:center">35</td>
+        <td class="name">Tetrapeptide-30</td>
+        <td class="desc">Tyrosinase 활성 저해 및 염증성 인자 완화</td>
+        <td class="nmpa"><span class="badge-x">미등록</span></td>
+      </tr><tr>
+        <td style="color:#8BB8C2;font-size:11px;text-align:center">36</td>
+        <td class="name">Hexapeptide-2</td>
+        <td class="desc">멜라닌 형성 억제, brightening</td>
+        <td class="nmpa"><span class="badge-o">NMPA ✓</span></td>
+      </tr><tr>
+        <td style="color:#8BB8C2;font-size:11px;text-align:center">37</td>
+        <td class="name">Nonapeptide-1</td>
+        <td class="desc">멜라닌 형성 증가 신호 차단</td>
+        <td class="nmpa"><span class="badge-o">NMPA ✓</span></td>
+      </tr><tr>
+        <td style="color:#8BB8C2;font-size:11px;text-align:center">38</td>
+        <td class="name">Oligopeptide-68</td>
+        <td class="desc">멜라닌 감소</td>
+        <td class="nmpa"><span class="badge-x">미등록</span></td>
+      </tr><tr class="sec-row"><td colspan="4">발모·Eyelash (5종)</td></tr><tr>
+        <td style="color:#8BB8C2;font-size:11px;text-align:center">39</td>
+        <td class="name">Biotinoyl Tripeptide-1</td>
+        <td class="desc">발모 촉진</td>
+        <td class="nmpa"><span class="badge-x">미등록</span></td>
+      </tr><tr>
+        <td style="color:#8BB8C2;font-size:11px;text-align:center">40</td>
+        <td class="name">Ala/His/Lys Polypeptide Copper HCl</td>
+        <td class="desc">재생, 발모 촉진</td>
+        <td class="nmpa"><span class="badge-o">NMPA ✓</span></td>
+      </tr><tr>
+        <td style="color:#8BB8C2;font-size:11px;text-align:center">41</td>
+        <td class="name">Myristoyl Pentapeptide-17</td>
+        <td class="desc">눈썹 성장 촉진을 통한 eyelash 강화</td>
+        <td class="nmpa"><span class="badge-x">미등록</span></td>
+      </tr><tr>
+        <td style="color:#8BB8C2;font-size:11px;text-align:center">42</td>
+        <td class="name">Myristoyl Tetrapeptide-12</td>
+        <td class="desc">속눈썹 및 모발 성장</td>
+        <td class="nmpa"><span class="badge-x">미등록</span></td>
+      </tr><tr>
+        <td style="color:#8BB8C2;font-size:11px;text-align:center">43</td>
+        <td class="name">Myristoyl Hexapeptide-16</td>
+        <td class="desc">속눈썹 및 모발 성장</td>
+        <td class="nmpa"><span class="badge-x">미등록</span></td>
+      </tr><tr class="sec-row"><td colspan="4">항균 (4종)</td></tr><tr>
+        <td style="color:#8BB8C2;font-size:11px;text-align:center">44</td>
+        <td class="name">Oligopeptide-10</td>
+        <td class="desc">항균 펩타이드</td>
+        <td class="nmpa"><span class="badge-x">미등록</span></td>
+      </tr><tr>
+        <td style="color:#8BB8C2;font-size:11px;text-align:center">45</td>
+        <td class="name">Oligopeptide-76</td>
+        <td class="desc">항균 펩타이드</td>
+        <td class="nmpa"><span class="badge-x">미등록</span></td>
+      </tr><tr>
+        <td style="color:#8BB8C2;font-size:11px;text-align:center">46</td>
+        <td class="name">Oligopeptide-3</td>
+        <td class="desc">항균 펩타이드</td>
+        <td class="nmpa"><span class="badge-o">NMPA ✓</span></td>
+      </tr><tr>
+        <td style="color:#8BB8C2;font-size:11px;text-align:center">47</td>
+        <td class="name">Palmitoyl Tetrapeptide-108 amide</td>
+        <td class="desc">항균 펩타이드</td>
+        <td class="nmpa"><span class="badge-x">미등록</span></td>
+      </tr><tr class="sec-row"><td colspan="4">특수기능 (7종)</td></tr><tr>
+        <td style="color:#8BB8C2;font-size:11px;text-align:center">48</td>
+        <td class="name">Pentapeptide-25</td>
+        <td class="desc">UCP 활성 조절을 통한 지방생성 억제 (Slimming)</td>
+        <td class="nmpa"><span class="badge-x">미등록</span></td>
+      </tr><tr>
+        <td style="color:#8BB8C2;font-size:11px;text-align:center">49</td>
+        <td class="name">Acetyl Hexapeptide-39</td>
+        <td class="desc">PGC-1α 발현 감소를 통한 지방생성 억제 (Slimming)</td>
+        <td class="nmpa"><span class="badge-x">미등록</span></td>
+      </tr><tr>
+        <td style="color:#8BB8C2;font-size:11px;text-align:center">50</td>
+        <td class="name">Acetyl Hexapeptide-1</td>
+        <td class="desc">멜라닌 합성 증가 (Tanning)</td>
+        <td class="nmpa"><span class="badge-x">미등록</span></td>
+      </tr><tr>
+        <td style="color:#8BB8C2;font-size:11px;text-align:center">51</td>
+        <td class="name">Acetyl Hexapeptide-1 (등록버전)</td>
+        <td class="desc">α-MSH 활성을 통한 멜라닌 합성 촉진 (Tanning)</td>
+        <td class="nmpa"><span class="badge-o">NMPA ✓</span></td>
+      </tr><tr>
+        <td style="color:#8BB8C2;font-size:11px;text-align:center">52</td>
+        <td class="name">Acetyl Hexapeptide-38</td>
+        <td class="desc">PGC-1α 발현 증가를 통한 지방생성 촉진 (Volume-up)</td>
+        <td class="nmpa"><span class="badge-x">미등록</span></td>
+      </tr><tr>
+        <td style="color:#8BB8C2;font-size:11px;text-align:center">53</td>
+        <td class="name">Dipeptide-1</td>
+        <td class="desc">피부 컨디셔닝</td>
+        <td class="nmpa"><span class="badge-o">NMPA ✓</span></td>
+      </tr><tr>
+        <td style="color:#8BB8C2;font-size:11px;text-align:center">54</td>
+        <td class="name">Dipeptide-15</td>
+        <td class="desc">세포 성장</td>
+        <td class="nmpa"><span class="badge-o">NMPA ✓</span></td>
+      </tr></tbody>
+    </table>
+  </div>
+  <div id="gfSection" style="display:none">
+    <div class="gf-grid" id="gfGrid"></div>
+  </div>
+  <div class="empty" id="emptyMsg">검색 결과가 없습니다.</div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <strong>JAYRIN</strong> · 이메일 <a href="mailto:j-rin@naver.com">j-rin@naver.com</a> · 전화 010-8741-7225<br>
+  <span style="font-size:11px;opacity:0.6;margin-top:6px;display:block">* NMPA: 중국 국가약품감독관리국 화장품 원료 등록 여부</span>
+</footer>
+
+<script>
+const ingredients = [
+  // 주름개선
+  {n:'Palmitoyl Dipeptide-7', d:'콜라겐 증가, 각질세포 분화 촉진', nmpa:'O', cat:'주름개선'},
+  {n:'Dipeptide Diaminobutyroyl Benzylamide Diacetate', d:'신경신호 전달 차단 (Ach antagonist) — SYN-AKE', nmpa:'O', cat:'주름개선'},
+  {n:'Tripeptide-1', d:'주름개선', nmpa:'O', cat:'주름개선'},
+  {n:'Tripeptide-2', d:'콜라겐 분해효소 (MMP) 발현 감소', nmpa:'O', cat:'주름개선'},
+  {n:'Tripeptide-3', d:'콜라겐 증가', nmpa:'O', cat:'주름개선'},
+  {n:'Acetyl Tripeptide-1', d:'콜라겐 증가', nmpa:'O', cat:'주름개선'},
+  {n:'Palmitoyl Tripeptide-1', d:'콜라겐 증가 (Matrixyl 3000 주요 원료)', nmpa:'O', cat:'주름개선'},
+  {n:'Palmitoyl Tripeptide-5', d:'콜라겐 증가 – TGF-β 신호 촉진', nmpa:'O', cat:'주름개선'},
+  {n:'Tripeptide-29', d:'Collagen 유래 Tripeptide', nmpa:'X', cat:'주름개선'},
+  {n:'Acetyl Tetrapeptide-3', d:'콜라겐 증가, 염증 반응 약화', nmpa:'O', cat:'주름개선'},
+  {n:'Acetyl Tetrapeptide-9', d:'Lumican 발현 촉진', nmpa:'O', cat:'주름개선'},
+  {n:'Pentapeptide-3', d:'신경신호 전달 차단 (Ach antagonist)', nmpa:'O', cat:'주름개선'},
+  {n:'Pentapeptide-4', d:'콜라겐 증가 (콜라겐 유래 펩타이드)', nmpa:'O', cat:'주름개선'},
+  {n:'Palmitoyl Pentapeptide-4', d:'콜라겐 증가 (Matrixyl 원료)', nmpa:'O', cat:'주름개선'},
+  {n:'Myristoyl Pentapeptide-4', d:'콜라겐 증가 (콜라겐 유래 펩타이드)', nmpa:'X', cat:'주름개선'},
+  {n:'Pentapeptide-18', d:'Enkephalin mimic 통한 근육 이완', nmpa:'X', cat:'주름개선'},
+  {n:'Acetyl Hexapeptide-8', d:'신경신호 전달 차단 (Botox 유사)', nmpa:'O', cat:'주름개선'},
+  {n:'Hexapeptide-9', d:'콜라겐 증가, 분화 촉진', nmpa:'O', cat:'주름개선'},
+  {n:'Hexapeptide-10', d:'Laminin 유래 결합 촉진, DEJ 강화', nmpa:'X', cat:'주름개선'},
+  {n:'Hexapeptide-11', d:'Proteasome 활성 조절을 통한 노화 억제', nmpa:'O', cat:'주름개선'},
+  {n:'Palmitoyl Hexapeptide-12', d:'GCP-2 발현 증가, 세포간 신호전달 증가', nmpa:'O', cat:'주름개선'},
+  {n:'Acetyl Hexapeptide-30', d:'MuSK 활성 억제를 통한 근육 이완', nmpa:'X', cat:'주름개선'},
+  {n:'Acetyl Octapeptide-3', d:'신경신호 전달 차단 (Botox 유사)', nmpa:'O', cat:'주름개선'},
+  {n:'Oligopeptide-6', d:'세포 부착능 강화', nmpa:'O', cat:'주름개선'},
+  // 자극완화
+  {n:'Acetyl Dipeptide-1 Cetyl Ester', d:'β-엔도르핀 전구물질 POMC 증가', nmpa:'O', cat:'자극완화'},
+  {n:'Copper Tripeptide-1', d:'재생, 염증 완화', nmpa:'O', cat:'자극완화'},
+  {n:'Palmitoyl Tripeptide-8', d:'염증 반응 완화', nmpa:'O', cat:'자극완화'},
+  {n:'Acetyl Tetrapeptide-2', d:'면역능 강화 (GM-CSF 발현 증가)', nmpa:'O', cat:'자극완화'},
+  {n:'Palmitoyl Tetrapeptide-7', d:'IL-6 감소 (Matrixyl 3000 주요 원료)', nmpa:'O', cat:'자극완화'},
+  // 항산화
+  {n:'Trifluoroacetyl Tripeptide-2', d:'Progerin 억제, 콜라겐 합성 촉진 (Nrf2 항산화 활성화)', nmpa:'O', cat:'항산화'},
+  {n:'Glutathione', d:'항산화, 세포 노화 억제', nmpa:'O', cat:'항산화'},
+  // 다크서클
+  {n:'Dipeptide-2', d:'Lymphatic circulation 강화', nmpa:'O', cat:'다크서클'},
+  {n:'Dipeptide-4', d:'항산화 증가, glycation 억제', nmpa:'O', cat:'다크서클'},
+  {n:'Acetyl Tetrapeptide-5', d:'당화 억제, eyebag 감소', nmpa:'O', cat:'다크서클'},
+  // 미백
+  {n:'Tetrapeptide-30', d:'Tyrosinase 활성 저해 및 염증성 인자 완화', nmpa:'X', cat:'미백'},
+  {n:'Hexapeptide-2', d:'멜라닌 형성 억제, brightening', nmpa:'O', cat:'미백'},
+  {n:'Nonapeptide-1', d:'멜라닌 형성 증가 신호 차단', nmpa:'O', cat:'미백'},
+  {n:'Oligopeptide-68', d:'멜라닌 감소', nmpa:'X', cat:'미백'},
+  // 발모·Eyelash
+  {n:'Biotinoyl Tripeptide-1', d:'발모 촉진', nmpa:'X', cat:'발모·Eyelash'},
+  {n:'Ala/His/Lys Polypeptide Copper HCl', d:'재생, 발모 촉진', nmpa:'O', cat:'발모·Eyelash'},
+  {n:'Myristoyl Pentapeptide-17', d:'눈썹 성장 촉진을 통한 eyelash 강화', nmpa:'X', cat:'발모·Eyelash'},
+  {n:'Myristoyl Tetrapeptide-12', d:'속눈썹 및 모발 성장', nmpa:'X', cat:'발모·Eyelash'},
+  {n:'Myristoyl Hexapeptide-16', d:'속눈썹 및 모발 성장', nmpa:'X', cat:'발모·Eyelash'},
+  // 항균
+  {n:'Oligopeptide-10', d:'항균 펩타이드', nmpa:'X', cat:'항균'},
+  {n:'Oligopeptide-76', d:'항균 펩타이드', nmpa:'X', cat:'항균'},
+  {n:'Oligopeptide-3', d:'항균 펩타이드', nmpa:'O', cat:'항균'},
+  {n:'Palmitoyl Tetrapeptide-108 amide', d:'항균 펩타이드', nmpa:'X', cat:'항균'},
+  // 특수기능
+  {n:'Pentapeptide-25', d:'UCP 활성 조절을 통한 지방생성 억제 (Slimming)', nmpa:'X', cat:'특수기능'},
+  {n:'Acetyl Hexapeptide-39', d:'PGC-1α 발현 감소를 통한 지방생성 억제 (Slimming)', nmpa:'X', cat:'특수기능'},
+  {n:'Acetyl Hexapeptide-1', d:'멜라닌 합성 증가 (Tanning)', nmpa:'X', cat:'특수기능'},
+  {n:'Acetyl Hexapeptide-1 (등록버전)', d:'α-MSH 활성을 통한 멜라닌 합성 촉진 (Tanning)', nmpa:'O', cat:'특수기능'},
+  {n:'Acetyl Hexapeptide-38', d:'PGC-1α 발현 증가를 통한 지방생성 촉진 (Volume-up)', nmpa:'X', cat:'특수기능'},
+  {n:'Dipeptide-1', d:'피부 컨디셔닝', nmpa:'O', cat:'특수기능'},
+  {n:'Dipeptide-15', d:'세포 성장', nmpa:'O', cat:'특수기능'},
+];
+
+const growthFactors = [
+  {name:'EGF', full:'Epidermal Growth Factor', desc:'표피세포 재생 촉진, 세포 증식', note:'주름·미백'},
+  {name:'bFGF', full:'basic Fibroblast Growth Factor', desc:'섬유아세포 활성화, 콜라겐 합성', note:'주름개선'},
+  {name:'aFGF', full:'acidic Fibroblast Growth Factor', desc:'혈관 신생 촉진, 세포 성장', note:'주름개선'},
+  {name:'IGF-1', full:'Insulin-like Growth Factor 1', desc:'세포 성장, 항노화', note:'주름개선'},
+  {name:'VEGF', full:'Vascular Endothelial Growth Factor', desc:'혈관 신생, 영양 공급 강화', note:'주름개선'},
+  {name:'Recombinant Collagen-1', full:'재조합 콜라겐 타입 I', desc:'피부 구조 회복, 탄력 강화', note:'주름개선'},
+  {name:'Recombinant Collagen-3', full:'재조합 콜라겐 타입 III', desc:'진피 지지 구조 강화, 수분 유지', note:'주름개선'},
+];
+
+// Category section order for table display
+const catOrder = ['주름개선','자극완화','항산화','다크서클','미백','발모·Eyelash','항균','특수기능'];
+
+let activeCat = '전체';
+let activeNmpa = '전체';
+let searchQ = '';
+
+function render() {
+  const isGF = activeCat === '성장인자';
+  document.getElementById('tableWrap').style.display = isGF ? 'none' : '';
+  document.getElementById('gfSection').style.display = isGF ? '' : 'none';
+
+  if (isGF) {
+    renderGF();
+    return;
+  }
+
+  const tbody = document.getElementById('tableBody');
+  tbody.innerHTML = '';
+
+  const q = searchQ.toLowerCase();
+  let rowNum = 0;
+  let visibleCount = 0;
+
+  // Group by category
+  const catsToShow = activeCat === '전체' ? catOrder : [activeCat];
+
+  catsToShow.forEach(cat => {
+    const catItems = ingredients.filter(item => {
+      if (item.cat !== cat) return false;
+      if (activeNmpa !== '전체' && item.nmpa !== activeNmpa) return false;
+      if (q && !item.n.toLowerCase().includes(q) && !item.d.toLowerCase().includes(q)) return false;
+      return true;
+    });
+    if (catItems.length === 0) return;
+
+    // Section header row
+    const secTr = document.createElement('tr');
+    secTr.className = 'sec-row';
+    secTr.innerHTML = `<td colspan="4">${cat} (${catItems.length}종)</td>`;
+    tbody.appendChild(secTr);
+
+    catItems.forEach(item => {
+      rowNum++;
+      visibleCount++;
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td style="color:#8BB8C2;font-size:11px;text-align:center">${rowNum}</td>
+        <td class="name">${item.n}</td>
+        <td class="desc">${item.d}</td>
+        <td class="nmpa">${item.nmpa === 'O'
+          ? '<span class="badge-o">NMPA ✓</span>'
+          : '<span class="badge-x">미등록</span>'}</td>
+      `;
+      tbody.appendChild(tr);
+    });
+  });
+
+  document.getElementById('resultCount').innerHTML =
+    `<strong>${visibleCount}종</strong> 표시 중 (전체 ${ingredients.length}종)`;
+  document.getElementById('emptyMsg').className = 'empty' + (visibleCount === 0 ? ' show' : '');
+}
+
+function renderGF() {
+  const grid = document.getElementById('gfGrid');
+  const q = searchQ.toLowerCase();
+  grid.innerHTML = '';
+  let count = 0;
+  growthFactors.forEach(gf => {
+    if (q && !gf.name.toLowerCase().includes(q) && !gf.full.toLowerCase().includes(q) && !gf.desc.toLowerCase().includes(q)) return;
+    count++;
+    const card = document.createElement('div');
+    card.className = 'gf-card';
+    card.innerHTML = `
+      <div class="gf-name">${gf.name}</div>
+      <div class="gf-full">${gf.full}</div>
+      <div class="gf-desc">${gf.desc}</div>
+      <div class="gf-note"><span class="gf-badge">📌 ${gf.note}</span> <span class="gf-badge" style="color:#8096A0">NMPA 미등록</span></div>
+    `;
+    grid.appendChild(card);
+  });
+  document.getElementById('resultCount').innerHTML = `<strong>${count}종</strong> 표시 중 (성장인자·단백질 7종)`;
+  document.getElementById('emptyMsg').className = 'empty' + (count === 0 ? ' show' : '');
+}
+
+// Event listeners
+document.getElementById('searchInput').addEventListener('input', e => {
+  searchQ = e.target.value.trim();
+  render();
+});
+
+document.getElementById('catFilter').addEventListener('click', e => {
+  const chip = e.target.closest('.chip');
+  if (!chip) return;
+  activeCat = chip.dataset.cat;
+  document.querySelectorAll('#catFilter .chip').forEach(c => c.classList.toggle('active', c === chip));
+  // Hide NMPA filter for 성장인자
+  document.getElementById('nmpaFilter').style.opacity = activeCat === '성장인자' ? '0.4' : '1';
+  render();
+});
+
+document.getElementById('nmpaFilter').addEventListener('click', e => {
+  const chip = e.target.closest('.chip');
+  if (!chip || activeCat === '성장인자') return;
+  activeNmpa = chip.dataset.nmpa;
+  document.querySelectorAll('#nmpaFilter .chip').forEach(c => c.classList.toggle('active', c === chip));
+  render();
+});
+
+render();
+</script>
+
+
+</body></html>
